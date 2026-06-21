@@ -1,0 +1,213 @@
+.section {
+  position: relative;
+  z-index: 2;
+  background: var(--color-void-soft);
+  padding: clamp(80px, 15vh, 160px) var(--edge);
+  border-top: 1px solid rgba(246, 243, 236, 0.08);
+  overflow: hidden;
+}
+
+/* Background ambient glow */
+.section::before {
+  content: "";
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 50%;
+  height: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 138, 61, 0.05) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(40px, 6vw, 80px);
+  align-items: center;
+}
+
+.leftCol {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--color-amber-soft);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 20px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.8;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.8vw, 3.4rem);
+  line-height: 1.15;
+  color: var(--color-ink);
+  margin: 0 0 10px 0;
+  letter-spacing: -0.01em;
+}
+
+.bodyText {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--color-ink-dim);
+  margin: 0;
+}
+
+.highlight {
+  color: var(--color-amber-soft);
+  font-weight: 500;
+  position: relative;
+  display: inline-block;
+}
+
+.contactContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.contactBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-ink-dim);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  transition: all 0.35s var(--ease-out-soft);
+}
+
+.contactBtn:hover {
+  background: rgba(255, 138, 61, 0.12);
+  border-color: rgba(255, 194, 138, 0.35);
+  color: var(--color-ink);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px -10px rgba(255, 138, 61, 0.25);
+}
+
+.contactIcon {
+  width: 16px;
+  height: 16px;
+  color: var(--color-amber-soft);
+}
+
+/* Right Column - Stats Grid */
+.rightCol {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.statBox {
+  position: relative;
+  background: rgba(13, 14, 19, 0.4);
+  border: 1px solid rgba(246, 243, 236, 0.05);
+  border-radius: 16px;
+  padding: 30px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+  transition: all 0.4s var(--ease-out-soft);
+  backdrop-filter: blur(8px);
+}
+
+.statGlow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 120%,
+    rgba(94, 200, 255, 0.08) 0%,
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out-soft);
+  pointer-events: none;
+}
+
+.statBox:hover {
+  border-color: rgba(94, 200, 255, 0.2);
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px -15px rgba(7, 7, 10, 0.8);
+}
+
+.statBox:hover .statGlow {
+  opacity: 1;
+}
+
+.statNumber {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--color-monitor-blue-soft);
+  background: linear-gradient(
+    135deg,
+    var(--color-monitor-blue) 0%,
+    var(--color-ink) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.statLabel {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.statDesc {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--color-ink-faint);
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+}
+
+@media (max-width: 600px) {
+  .rightCol {
+    grid-template-columns: 1fr;
+  }
+
+  .statBox {
+    padding: 24px;
+  }
+}

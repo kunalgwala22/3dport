@@ -1,0 +1,88 @@
+/* ---------------------------------------------------------------------
+   Design tokens
+   A dark, cinematic palette pulled from the footage itself: the warm
+   tungsten desk-lamp practical light, the cool monitor/dashboard glow,
+   and a near-black void that lets both bloom.
+------------------------------------------------------------------------ */
+:root {
+  /* color */
+  --color-void: #07070a;
+  --color-void-soft: #0d0e13;
+  --color-amber: #ff8a3d;
+  --color-amber-soft: #ffc28a;
+  --color-monitor-blue: #5ec8ff;
+  --color-monitor-blue-soft: #8fe3e0;
+  --color-ink: #f6f3ec;
+  --color-ink-dim: rgba(246, 243, 236, 0.64);
+  --color-ink-faint: rgba(246, 243, 236, 0.38);
+
+  /* glass */
+  --glass-bg: rgba(10, 11, 15, 0.4);
+  --glass-bg-strong: rgba(10, 11, 15, 0.6);
+  --glass-border: rgba(246, 243, 236, 0.16);
+  --glass-blur: 16px;
+
+  /* type */
+  --font-display: var(--font-display), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-body: var(--font-body), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* motion */
+  --ease-cinema: cubic-bezier(0.16, 0.84, 0.44, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* layout */
+  --edge: clamp(20px, 5vw, 64px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  background: var(--color-void);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--color-amber);
+  color: var(--color-void);
+}
+
+/* visible, on-brand focus ring everywhere — no outline: none without a replacement */
+:focus-visible {
+  outline: 2px solid var(--color-amber-soft);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

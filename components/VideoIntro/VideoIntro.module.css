@@ -1,0 +1,453 @@
+/* =========================================================================
+   VideoIntro.module.css
+   Layer order (back → front):
+   1 ambient blurred video   2 color wash   3 sharp masked foreground video
+   4 cinematic gradients     5 bokeh canvas  6 content / controls
+========================================================================= */
+
+.stickyWrap {
+  position: relative;
+  height: 170vh; /* scroll distance the hero stays pinned + exits over */
+}
+
+.hero {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 560px;
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-void);
+  isolation: isolate;
+}
+
+.heroInner {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity, filter;
+}
+
+/* ---------- video layers --------------------------------------------- */
+
+.videoLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.videoAmbient {
+  composes: videoLayer;
+  z-index: 1;
+  filter: blur(54px) saturate(1.4) brightness(0.62);
+  transform: scale(1.18);
+  animation: breathe 22s var(--ease-cinema) infinite;
+}
+
+.colorWash {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(
+      circle at 22% 18%,
+      rgba(255, 138, 61, 0.22),
+      transparent 55%
+    ),
+    radial-gradient(circle at 82% 72%, rgba(94, 200, 255, 0.16), transparent 55%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.videoSharp {
+  composes: videoLayer;
+  z-index: 3;
+  -webkit-mask-image: radial-gradient(
+    ellipse 78% 76% at 50% 40%,
+    rgba(0, 0, 0, 1) 58%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 78% 76% at 50% 40%,
+    rgba(0, 0, 0, 1) 58%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  opacity: 0;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1.18) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.26) translate3d(0, -1%, 0);
+  }
+}
+
+/* ---------- cinematic gradients for legibility ------------------------ */
+
+.gradientTop {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 4;
+  height: 42%;
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 5, 7, 0.85) 0%,
+    rgba(5, 5, 7, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.gradientBottom {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 4;
+  height: 60%;
+  background: linear-gradient(
+    to top,
+    rgba(4, 4, 6, 0.92) 0%,
+    rgba(4, 4, 6, 0.45) 45%,
+    rgba(4, 4, 6, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: radial-gradient(
+    ellipse 90% 80% at 50% 45%,
+    transparent 50%,
+    rgba(3, 3, 5, 0.55) 100%
+  );
+  pointer-events: none;
+}
+
+/* ---------- bokeh canvas ------------------------------------------------ */
+
+.canvasLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.canvasLayer canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ---------- content --------------------------------------------------- */
+
+.content {
+  position: relative;
+  z-index: 6;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(20px, 3.4vw, 40px) var(--edge) clamp(28px, 5vh, 56px);
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--color-amber-soft);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.8;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2.6vw, 28px);
+  max-width: 920px;
+}
+
+.nameBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+}
+
+.nameLine {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(3.1rem, 11vw, 9.2rem);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  overflow: hidden;
+}
+
+.nameLineInner {
+  display: block;
+  transform: translateY(120px);
+  opacity: 0;
+}
+
+.nameLineAccent .nameLineInner {
+  background: linear-gradient(
+    92deg,
+    var(--color-amber-soft) 0%,
+    var(--color-ink) 38%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  line-height: 1.65;
+  font-weight: 400;
+  color: var(--color-ink-dim);
+  max-width: 540px;
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.subtitle strong {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+/* ---------- bottom row: sound hint + controls + scroll cue ------------ */
+
+.bottomRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.scrollCue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-ink-faint);
+  padding: 8px;
+  opacity: 0;
+}
+
+.scrollCueLabel {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  transition: color 0.3s var(--ease-out-soft);
+}
+
+.scrollCue:hover .scrollCueLabel,
+.scrollCue:focus-visible .scrollCueLabel {
+  color: var(--color-amber-soft);
+}
+
+.scrollTrack {
+  position: relative;
+  width: 1px;
+  height: 42px;
+  background: rgba(246, 243, 236, 0.18);
+  overflow: hidden;
+  border-radius: 1px;
+}
+
+.scrollPulse {
+  position: absolute;
+  top: -40%;
+  left: 0;
+  width: 100%;
+  height: 40%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--color-amber-soft),
+    transparent
+  );
+  animation: pulseDown 2.2s ease-in-out infinite;
+}
+
+@keyframes pulseDown {
+  0% {
+    top: -40%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+.controlsCluster {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+}
+
+.soundBadge {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  padding: 8px 14px 8px 12px;
+  border-radius: 999px;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--color-ink-dim);
+  animation: badgeFloat 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.soundBadge svg {
+  width: 13px;
+  height: 13px;
+  color: var(--color-amber-soft);
+}
+
+@keyframes badgeFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.controlsInner {
+  position: relative;
+  display: flex;
+  gap: 10px;
+}
+
+.glassBtn {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background 0.3s var(--ease-out-soft), border-color 0.3s var(--ease-out-soft),
+    transform 0.25s var(--ease-out-soft);
+}
+
+.glassBtn:hover {
+  background: rgba(255, 138, 61, 0.16);
+  border-color: rgba(255, 194, 138, 0.4);
+  transform: translateY(-2px);
+}
+
+.glassBtn:active {
+  transform: translateY(0);
+}
+
+.glassBtn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- responsive -------------------------------------------------- */
+
+@media (max-width: 760px) {
+  .stickyWrap {
+    height: 150vh;
+  }
+
+  .eyebrow {
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    line-height: 1.6;
+  }
+
+  .eyebrow::before {
+    width: 16px;
+  }
+
+  .videoLayer {
+    object-position: 50% 24%;
+  }
+
+  .bottomRow {
+    align-items: center;
+  }
+
+  .scrollCue {
+    display: none;
+  }
+
+  .main {
+    gap: 16px;
+  }
+
+  .subtitle {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .glassBtn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .soundBadge {
+    font-size: 0.66rem;
+    padding: 7px 12px 7px 10px;
+  }
+}
